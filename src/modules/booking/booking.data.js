@@ -1,4 +1,4 @@
-import Booking from "../../../database/models/booking.model.js"
+import Booking from "../../../Database/models/booking.model.js"
 import { AppError } from "../../utils/AppError.js"
 import { getPagination } from "../../utils/pagination.js"
 export const createBooking=async(data)=>{

@@ -18,8 +18,7 @@ import {Router} from "express"
 import asyncHandler from "../../utils/asyncHandler.js"
 import * as controller from "./booking.controller.js"
 import authenticateJWT from "../../middlewares/authMiddleware.js"
-import ROLES from "../../../database/roles.js"
-
+import ROLES from "../../../Database/roles.js"
 const router=Router()
 
 // في مشكلة بالداتا بيس لازم امحاها وارجع اعيدها فحطيت الادمن بقدر ينشر كمان 

@@ -1,5 +1,5 @@
-import User from "C:\\Users\\saqer\\OneDrive\\Desktop\\secondproject\\booking-system-starter\\database//models//user.model.js";
-import Booking from "C:\\Users\\saqer\\OneDrive\\Desktop\\secondproject\\booking-system-starter\\database\\models//booking.model.js";
+import User from "./models/user.model.js";
+import Booking from "./models/booking.model.js";
 
-User.hasMany(Booking, { foreignKey: "userId" });
+User.hasMany(Booking, { foreignKey: "userId", onDelete: "CASCADE" });
 Booking.belongsTo(User, { foreignKey: "userId", onDelete: "CASCADE" });

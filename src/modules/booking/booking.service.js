@@ -35,27 +35,29 @@ export const updateBooking=async(id,data)=>{
     const updated=await bookingQuery.updateBooking(id,data)
     const user=await userQuery.getUserById(booking.userId)
     if(user?.email){
-        await sendEmail(
-            user.email,
-            "Booking updated",
-            `Your booking on ${booking.date} at ${booking.time} has been updated.`
-        )
+            await sendEmail({
+        to: user.email,
+        subject: "Booking updated",
+        html: `Your booking on ${booking.date} at ${booking.time} has been updated.`
+    })
     }
     return updated
 }
 
 export const deleteBooking=async(id)=>{
     const booking=await bookingQuery.getBookingById(id)
+    console.log(booking);
+    
     if(!booking){
         throw new AppError("booking not found",400)
     }
     await bookingQuery.deleteBooking(id)
     const user=await userQuery.getUserById(booking.userId)
     if(user?.email){
-        await sendEmail(
-            user.email,
-            "Booking deleted",
-            `Your booking on ${booking.date} at ${booking.time} has been deleted.`
+        await sendEmail({
+            to:user.email,
+            subject:"Booking deleted",
+            html:`Your booking on ${booking.date} at ${booking.time} has been deleted.`}
         )
     }
     return true
@@ -69,11 +71,11 @@ export const updateStatus=async(id,status)=>{
     const updated=await bookingQuery.updateBooking(id,{status})
     const user=await userQuery.getUserById(booking.userId)
     if(user?.email){
-        await sendEmail(
-            user.email,
-            "Booking status changed",
-            `Your booking on ${booking.date} at ${booking.time} is now ${status}.`
-        )
+                    await sendEmail({
+        to: user.email,
+        subject: "Booking status changed",
+        html: `Your booking on ${booking.date} at ${booking.time} is now ${status}.`
+    })
     }
     return updated
 }
